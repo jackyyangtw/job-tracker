@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 let client: SupabaseClient | null = null;
 
-/** 每次載入頁面只建立一個瀏覽器端 client。Cookie 由 @supabase/ssr 管理，proxy 才能更新它們。 */
+/** 每次載入頁面只建立一個瀏覽器端 client。Session 存在 cookie（由 @supabase/ssr 管理），伺服器端的 route handler 才讀得到；token 由瀏覽器端自行更新。 */
 export function getSupabase(): SupabaseClient {
   if (!client) {
     client = createBrowserClient(
