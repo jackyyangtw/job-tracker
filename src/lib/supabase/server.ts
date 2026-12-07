@@ -16,7 +16,7 @@ export async function createClient() {
           try {
             cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
           } catch {
-            // 從 Server Component 呼叫時可以忽略，因為 proxy 會負責更新 session。
+            // 從 Server Component 呼叫時無法寫 cookie，可以忽略；route handler 會正常寫入。
           }
         },
       },
